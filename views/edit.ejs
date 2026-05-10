@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tahrirlash</title>
+</head>
+<body>
+
+  <h1>Taskni tahrirlash</h1>
+
+  <form action="/edit/<%= task.id %>" method="POST">
+    <input type="text" name="task" value="<%= task.task %>" />
+    <button type="submit">Saqlash</button>
+  </form>
+
+  <a href="/">Orqaga</a>
+
+</body>
+</html>

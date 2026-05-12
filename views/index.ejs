@@ -5,26 +5,28 @@
   <title>Todo App</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
-<body>
-<div class="container m-5">
-  <h1>Todo App</h1>
+<body class="bg-light">
+<div class=container d-flex justify-content-center align-items-center vh-100">
+  <div class="card shadow p-4" style="width: 500px;">
+  <h1 class="text-center mb-4">Todo App</h1>
 
-  <form action="/add" method="POST">
-    <input type="text" name="task" placeholder="Task kiriting" />
-    <button type="submit">Qo'sh</button>
+  <form class="d-flex mb-3" action="/add" method="POST">
+    <input type="text" name="task" placeholder="Vazifani  kiriting" />
+    <button type="submit">Qo'shish</button>
   </form>
 
   <ul>
     <% tasks.forEach(function(t) { %>
-      <li>
+      <li class="list-unstyled">
         <%= t.task %>
-        <a href="/edit/<%= t.id %>">Tahrirlash</a>
+        <a  class="btn btn-sm btn-warning" href="/edit/<%= t.id %>">Tahrirlash</a>
         <form action="/delete/<%= t.id %>" method="POST" style="display:inline">
-          <button type="submit">O'chirish</button>
+          <button class="btn btn-sm btn-danger" type="submit">O'chirish</button>
         </form>
       </li>
     <% }) %>
   </ul>
+  </div>
 </div>
 </body>
 </html>
